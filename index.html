@@ -4,9 +4,72 @@
 
 <body>
 
-<p>
-Testie testie :)
-</p>
+<div class="code-box">
+    <button class="copy-button" onclick="copyCode(this)">Copy</button>
+    <pre><code>
+
+Can i copy this??
+
+and does it keep linebreaks now?
+      
+    </code></pre>
+</div>
+
+<style>
+.code-box {
+    position: relative;
+    background: #0d1117;
+    color: #e6edf3;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    overflow: auto;
+    font-family: monospace;
+}
+
+.code-box pre {
+    margin: 0;
+    padding-right: 60px;
+    white-space: pre-wrap;
+}
+
+.copy-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.copy-button:hover {
+    background: #30363d;
+}
+
+.copy-button.copied {
+    color: #3fb950;
+}
+
+</style>
+
+<script>
+function copyCode(button) {
+    const code = button.parentElement.querySelector("code").textContent;
+
+    navigator.clipboard.writeText(code).then(() => {
+        button.textContent = "Copied!";
+        button.classList.add("copied");
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+            button.classList.remove("copied");
+        }, 2000);
+    });
+}
+</script>
 
 </body>
 
